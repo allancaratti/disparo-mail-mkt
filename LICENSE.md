@@ -1,4 +1,4 @@
-# Licença Proprietária - Mail MKT Tankar
+# Licença Proprietária - Mail MKT
 
 Copyright (c) 2025 Allan Caratti
 
