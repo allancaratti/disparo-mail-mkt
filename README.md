@@ -44,6 +44,7 @@ Lê dados de clientes em planilha **Excel**, personaliza mensagens em **HTML**, 
    git clone https://github.com/seu-usuario/mail-mkt.git
 
 2. Instale as dependências:
+    ```bash
     pip install pandas pywin32
 
 3. Configure no código:
@@ -51,20 +52,21 @@ Lê dados de clientes em planilha **Excel**, personaliza mensagens em **HTML**, 
     E-mail remetente (REMETENTE_EMAIL).
 
 4. Execute:
+    ```bash
     python envio_email.py
 
 5. Escolha o modo de execução:
-    t → Teste (prévia no navegador, sem envio real).
+    t → Teste (prévia no navegador, sem envio real).  
     e → Envio Real (e-mails enviados via Outlook).
 
 ## 📑 Log de Envio
-Arquivo gerado: log_envio_emails.csv
-Campos registrados:
-Data/Hora
-Contato
-Empresa
-Email
-EntryID
+Arquivo gerado: log_envio_emails.csv  
+Campos registrados:  
+Data/Hora  
+Contato  
+Empresa  
+Email  
+EntryID  
 
 ## ⚠️ Notas
 O Outlook deve estar aberto e autenticado.
@@ -72,11 +74,10 @@ Verifique se o caminho da planilha está correto e se as colunas estão padroniz
 O log impede reenvio de mensagens duplicadas.
 
 ## 👨‍💻 Autor:
-Desenvolvido por Allan Mauad
+Desenvolvido por Allan Mauad  
 🔗 LinkedIn: linkedin.com/in/allancaratti
 
-## m📜 Licença
+## 📜 Licença
 Este projeto está sob Licença Proprietária.
-O uso, modificação ou distribuição sem autorização expressa do autor é proibido.
-Veja o arquivo LICENSE.md
- para mais detalhes.
+O uso, modificação ou distribuição sem autorização expressa do autor é proibido.  
+Veja o arquivo LICENSE.md para mais detalhes.  
