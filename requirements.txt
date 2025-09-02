@@ -1,0 +1,10 @@
+# Dependências externas
+pandas>=2.0.0
+pywin32>=306
+
+# Módulos da biblioteca padrão do Python
+csv
+os
+time
+datetime
+difflib
