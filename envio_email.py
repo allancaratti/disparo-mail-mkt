@@ -45,7 +45,7 @@ import difflib
 
 # 🎛️ Configurações fixas
 DELAY_SEGUNDOS = 3
-CAMINHO_PLANILHA = r"G:\Drives compartilhados\SHAREPOINT TANKAR\Comercial\Base de clientes teste 1.5.xlsx"
+CAMINHO_PLANILHA = r"C:\projetos\App Contatos\Data\clientes.xlsx"
 
 # 📋 Carrega as abas da planilha que começam com "TIER"
 xls = pd.ExcelFile(CAMINHO_PLANILHA)
@@ -256,7 +256,11 @@ def main():
 
                 for item in items_python:
                     try:
-                        if item.To and item.To.lower() == email.lower() and item.Subject == ASSUNTO_EMAIL.format(empresa=empresa):
+                        to_email = item.To
+                        if not to_email:
+                            continue  # pula se for None
+
+                        if to_email.lower() == email.lower() and item.Subject == ASSUNTO_EMAIL.format(empresa=empresa):
                             entry_id = item.EntryID
                             break
                     except Exception as e:
