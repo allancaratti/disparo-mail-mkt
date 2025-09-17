@@ -1,0 +1,86 @@
+# Bibliotecas
+import pandas as pd
+import streamlit as st
+import plotly.express as px
+
+# Cabeçalho da aplicação
+st.set_page_config(page_title="Dashboard Mail-MKT", layout="wide")
+st.markdown("<h1 style='text-align: center; color: black;'>Dashboard Mail-MKT</h1>", unsafe_allow_html=True)
+st.markdown("<h3 style='text-align: center; color: black;'>Análise dos logs de envio de e-mail</h3>", unsafe_allow_html=True)
+st.markdown("<div style='text-align: center;'><a href='https://www.linkedin.com/in/allancaratti'>Powered by Allan Mauad</a></div>", unsafe_allow_html=True)
+
+# --- FUNÇÃO PARA CARREGAR OS DADOS ---
+@st.cache_data
+def carregar_dados():
+    """
+    Carrega os dados do log de e-mails e da base de clientes consolidada (Parquet).
+    O cache do Streamlit evita que os arquivos sejam recarregados a cada interação.
+    """
+    try:
+        tabela_emails = pd.read_csv('dash-mail-mkt\\data\\log_envio_emails.csv', sep=',')
+    except FileNotFoundError:
+        st.error("Arquivo 'log_envio_emails.csv' não encontrado. Verifique o caminho.")
+        tabela_emails = pd.DataFrame() # Retorna um DataFrame vazio em caso de erro
+
+    try:
+        # Lê o arquivo Parquet que é muito mais rápido
+        base_clientes = pd.read_parquet('dash-mail-mkt\\data\\base_consolidada.parquet')
+    except FileNotFoundError:
+        st.error("Arquivo 'clientes_base_consolidada.parquet' não encontrado. Execute o script de conversão primeiro.")
+        base_clientes = None
+    
+    return tabela_emails, base_clientes
+
+
+# Carregando os dados usando a função
+tabela, base_clientes = carregar_dados()
+
+
+# --- KPIs / MÉTRICAS PRINCIPAIS ---
+st.header('Resumo geral')
+# Alterado para 4 colunas
+col1, col2, col3, col4 = st.columns(4)
+
+# --- Cálculo dos KPIs ---
+
+# KPI 1: Total de e-mails enviados
+total_enviados = len(tabela)
+col1.metric('Total de E-mails Enviados', total_enviados)
+
+# KPI 2: Total de empresas únicas que receberam e-mails
+total_emp_enviados = tabela['Empresa'].nunique()
+col2.metric('Empresas Contatadas', total_emp_enviados)
+
+# KPI 3: Total de clientes na base
+total_clientes_base = 0
+if base_clientes is not None:
+    if 'Group Name' in base_clientes.columns:
+        total_clientes_base = base_clientes['Group Name'].nunique()
+        col3.metric('Total de Clientes na Base', total_clientes_base)
+    else:
+        col3.metric('Total de Clientes na Base', 'Erro')
+else:
+    col3.metric('Total de Clientes na Base', 'Erro')
+
+# KPI 4: Percentual de Clientes Contatados
+if total_clientes_base > 0:
+    # Calcula a porcentagem
+    percentual_contatado = (total_emp_enviados / total_clientes_base) * 100
+    # Exibe no widget metric, formatando para 2 casas decimais
+    col4.metric('% de Clientes Contatados', f'{percentual_contatado:.2f}%')
+else:
+    # Caso não seja possível calcular (divisão por zero ou erro na leitura da base)
+    col4.metric('% de Clientes Contatados', 'N/A')
+
+
+st.divider()
+
+# Configuração dos gráficos
+hist_empresa = px.histogram(tabela, x='Empresa', title='Quantidade de E-mails por Empresa',text_auto=True)
+hist_data = px.histogram(tabela, x='DataHora', title='Quantidade de E-mails por Data',text_auto=True)
+
+
+# Exibindo os gráficos
+st.plotly_chart(hist_empresa, use_container_width=True)
+st.divider()
+st.plotly_chart(hist_data, use_container_width=True)
