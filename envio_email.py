@@ -69,7 +69,7 @@ while True:
 
 ABA = abas_tier[indice]
 HEADER_INDEX = 3
-CSV_LOG = "log_envio_emails.csv"
+CSV_LOG = "dash-mail-mkt\\data\\log_envio_emails.csv"
 REMETENTE_EMAIL = "allan.caratti@tankarit.com"
 
 # Nomes esperados para busca inteligente

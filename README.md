@@ -1,7 +1,7 @@
 # 📧 Mail MKT com rastreio via EntryID
 
 Script em **Python** para automação de campanhas de e-mail técnico/comercial com rastreabilidade.  
-Lê dados de clientes em planilha **Excel**, personaliza mensagens em **HTML**, envia via **Outlook** e registra automaticamente o **EntryID** de cada envio em arquivo **CSV**.
+Lê dados de clientes em planilha **Excel**, personaliza mensagens em **HTML**, envia via **Outlook** e registra automaticamente o **EntryID** de cada envio em arquivo **CSV**, além de conter um dashboard com informações sobre a campanha.
 
 ---
 
@@ -13,6 +13,7 @@ Lê dados de clientes em planilha **Excel**, personaliza mensagens em **HTML**, 
 - Registro em log CSV contendo **EntryID** para rastreabilidade e auditoria.
 - **Modo Teste**: gera prévias em HTML no navegador sem envio real.
 - **Modo Envio Real**: dispara os e-mails e registra no log.
+- **Dashboard**: Dashboard com informações da campanha. 
 
 ---
 
