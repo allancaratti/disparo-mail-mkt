@@ -17,14 +17,14 @@ def carregar_dados():
     O cache do Streamlit evita que os arquivos sejam recarregados a cada interação.
     """
     try:
-        tabela_emails = pd.read_csv('dash-mail-mkt\\data\\log_envio_emails.csv', sep=',')
+        tabela_emails = pd.read_csv('data\\log_envio_emails.csv', sep=',')
     except FileNotFoundError:
         st.error("Arquivo 'log_envio_emails.csv' não encontrado. Verifique o caminho.")
         tabela_emails = pd.DataFrame() # Retorna um DataFrame vazio em caso de erro
 
     try:
         # Lê o arquivo Parquet que é muito mais rápido
-        base_clientes = pd.read_parquet('dash-mail-mkt\\data\\base_consolidada.parquet')
+        base_clientes = pd.read_parquet('data\\base_consolidada.parquet')
     except FileNotFoundError:
         st.error("Arquivo 'clientes_base_consolidada.parquet' não encontrado. Execute o script de conversão primeiro.")
         base_clientes = None
