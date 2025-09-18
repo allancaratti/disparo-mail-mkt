@@ -2,12 +2,19 @@
 import pandas as pd
 import streamlit as st
 import plotly.express as px
+import plotly.graph_objects as go
 
 # Cabeçalho da aplicação
 st.set_page_config(page_title="Dashboard Mail-MKT", layout="wide")
-st.markdown("<h1 style='text-align: center; color: black;'>Dashboard Mail-MKT</h1>", unsafe_allow_html=True)
+col1, col2 = st.columns([1, 2])
+with col1:
+    st.image('image\\logo_divine.png', width=100)
+with col2:
+    st.markdown("<h1 style= 'align-items: center; justify-content: center; height: 100px; color: black;'>Dashboard Mail-MKT</h1>", unsafe_allow_html=True)
+
 st.markdown("<h3 style='text-align: center; color: black;'>Análise dos logs de envio de e-mail</h3>", unsafe_allow_html=True)
 st.markdown("<div style='text-align: center;'><a href='https://www.linkedin.com/in/allancaratti'>Powered by Allan Mauad</a></div>", unsafe_allow_html=True)
+
 
 # --- FUNÇÃO PARA CARREGAR OS DADOS ---
 @st.cache_data
@@ -75,12 +82,37 @@ else:
 
 st.divider()
 
-# Configuração dos gráficos
+# --- GRÁFICO DE MEDIDOR (GAUGE) ---
+st.header('Percentual de Clientes Contatados')
+
+if total_clientes_base > 0:
+    percentual_contatado = (total_emp_enviados / total_clientes_base) * 100
+
+    fig_gauge = go.Figure(go.Indicator(
+        mode = "gauge+number",
+        value = percentual_contatado,
+        number = {'valueformat': ".1f", 'suffix': "%"},
+        title = {'text': "Progresso"}, 
+        gauge = {
+            'axis': {'range': [None, 100]},
+            'bar': {'color': "#00447A"},
+            'steps': [
+                {'range': [0, 60], 'color': 'lightgray'},
+                {'range': [60, 90], 'color': 'gray'}
+            ],
+        }
+    ))
+    st.plotly_chart(fig_gauge, use_container_width=True)
+else:
+    st.warning("Não é possível exibir o gráfico de percentual, pois o total de clientes na base é zero.")
+
+# Configuração dos histogramas
 hist_empresa = px.histogram(tabela, x='Empresa', title='Quantidade de E-mails por Empresa',text_auto=True)
 hist_data = px.histogram(tabela, x='DataHora', title='Quantidade de E-mails por Data',text_auto=True)
 
 
-# Exibindo os gráficos
+# Exibindo os histogramas
+st.header('Análises Detalhadas')
 st.plotly_chart(hist_empresa, use_container_width=True)
 st.divider()
 st.plotly_chart(hist_data, use_container_width=True)
