@@ -4,7 +4,7 @@ hoje = datetime.now()
 data_atual = hoje.strftime("%d/%m/%Y")
 
 cabecalho = f"""
-📌 Projeto: Mail MKT Tankar com rastreio via EntryID
+📌 Projeto: Mail MKT com rastreio via EntryID
 👨‍💻 Autor: Allan Caratti
 🗓️ Data de criação: 25/07/2025
 📦 Versão: 2.0
