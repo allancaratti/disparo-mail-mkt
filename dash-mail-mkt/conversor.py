@@ -15,7 +15,7 @@ df_completo = pd.concat(dict_abas.values(), ignore_index=True)
 print("Arquivo Excel lido e abas combinadas.")
 
 
-# 3. LIMPEZA E PADRONIZAÇÃO GERAL (A SOLUÇÃO DEFINITIVA)
+# 3. LIMPEZA E PADRONIZAÇÃO GERAL
 print("Iniciando limpeza e padronização dos dados...")
 
 # Itera por TODAS as colunas do DataFrame

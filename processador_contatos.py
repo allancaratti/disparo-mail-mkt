@@ -4,8 +4,7 @@ import os
 import re
 import streamlit as st
 from io import BytesIO
-import plotly.express as px  # Biblioteca para gráficos interativos
-
+import plotly.express as px 
 # ---------------- utilidades ----------------
 def normalize(txt: str) -> str:
     if txt is None:
