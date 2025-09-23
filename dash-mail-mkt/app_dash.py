@@ -8,7 +8,7 @@ import plotly.graph_objects as go
 st.set_page_config(page_title="Dashboard Mail-MKT", layout="wide")
 col1, col2 = st.columns([1, 2])
 with col1:
-    st.image('image\\logo_divine.png', width=100)
+    st.image('image\\logo_divine.png', width=100, caption='DivineTech Solutions')
 with col2:
     st.markdown("<h1 style= 'align-items: center; justify-content: center; height: 100px; color: black;'>Dashboard Mail-MKT</h1>", unsafe_allow_html=True)
 
