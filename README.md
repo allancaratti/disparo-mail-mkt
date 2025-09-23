@@ -47,7 +47,7 @@ Lê dados de clientes em planilha **Excel**, personaliza mensagens em **HTML**, 
 2. Instale as dependências:
     ```bash
     pip install pandas pywin32
-
+    ```
 3. Configure no código:  
     Caminho da planilha Excel (CAMINHO_PLANILHA).  
     E-mail remetente (REMETENTE_EMAIL).
@@ -55,7 +55,7 @@ Lê dados de clientes em planilha **Excel**, personaliza mensagens em **HTML**, 
 4. Execute:
     ```bash
     python envio_email.py
-
+    ```
 5. Escolha o modo de execução:  
     t → Teste (prévia no navegador, sem envio real).  
     e → Envio Real (e-mails enviados via Outlook).

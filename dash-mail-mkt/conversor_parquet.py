@@ -1,13 +1,17 @@
-# converter.py
+# converte um arquivo Excel com várias abas em um único arquivo Parquet, mais leve e eficiente
+# todas as abas são combinadas em uma única tabela
+# todas as colunas do tipo 'object' são convertidas para string
+
 import pandas as pd
 
+print("By: Allan Mauad - linkedin.com/in/allancaratti")
 print("Iniciando a leitura do arquivo Excel (pode demorar)...")
 
 # 1. Lê todas as abas do seu arquivo Excel
 try:
-    dict_abas = pd.read_excel('C:\\projetos\\App Contatos\\Data\\clientes.xlsx', sheet_name=None)
+    dict_abas = pd.read_excel('CAMINHO_DA_SUA_PLANILHA.XLSX', sheet_name=None) # -<--- substitua pelo caminho do seu arquivo
 except FileNotFoundError:
-    print("ERRO: O arquivo 'clientes.xlsx' não foi encontrado. Verifique o caminho.")
+    print("ERRO: O arquivo não foi encontrado. Verifique o caminho.")
     exit()
 
 # 2. Junta todas as abas em uma única tabela
@@ -40,7 +44,7 @@ except Exception as e:
 
 # 5. Salva a tabela final e limpa no formato Parquet
 try:
-    caminho_parquet = 'C:\\projetos\\base_consolidada.parquet'
+    caminho_parquet = 'CAMINHO_DO_ARQUIVO_SAIDA.PARQUET'  # -<--- substitua pelo caminho desejado para o arquivo Parquet
     df_completo.to_parquet(caminho_parquet, engine='pyarrow')
     print(f"\n✅ Sucesso! O arquivo Parquet '{caminho_parquet}' foi criado corretamente.")
 except Exception as e:

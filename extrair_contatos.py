@@ -3,11 +3,13 @@ import unicodedata
 import os
 import re
 
+print("By: Allan C Mauad - linkedin.com/in/allancaratti")
+
 # Caminho da planilha
-PATH_PLANILHA = r"G:\Drives compartilhados\SHAREPOINT TANKAR\Comercial\Base de clientes teste 1.5.xlsx"
+PATH_PLANILHA = r"CAMINHO_DA_PLANILHA_AQUI.xlsx" # <-- Altere para o caminho da sua planilha DE contatos
 
 # Pasta fixa para salvar (se o usuário quiser)
-PASTA_SAIDA = r"C:\Users\allan\Documents\contatos"
+PASTA_SAIDA = r"CAMINHO_DA_PASTA_DE_SAIDA_AQUI" # <-- Altere para o caminho da pasta onde deseja salvar o arquivo de contatos extraídos
 
 # ---------------- utilidades ----------------
 def normalize(txt: str) -> str:
@@ -60,6 +62,7 @@ def sanitize_filename(name: str) -> str:
 
 # ---------------- fluxo principal ----------------
 # Lista abas que começam com "tier"
+# Originalmente desenvolvido para integração com CRM que separa clientes por tiers (tamanho da empresa)
 xls = pd.ExcelFile(PATH_PLANILHA)
 abas_tier = [a for a in xls.sheet_names if a.lower().startswith("tier")]
 
@@ -87,7 +90,7 @@ print(f"\nAba selecionada: {aba_escolhida}")
 df_preview = pd.read_excel(PATH_PLANILHA, sheet_name=aba_escolhida, header=None)
 linha_cabecalho = find_header_row(df_preview)
 
-# Leitura definitiva com o cabeçalho detectado
+# Leitura com o cabeçalho detectado
 df = pd.read_excel(PATH_PLANILHA, sheet_name=aba_escolhida, header=linha_cabecalho)
 
 # Mapear colunas desejadas, tolerando variações

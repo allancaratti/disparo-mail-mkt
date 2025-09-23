@@ -1,3 +1,5 @@
+#DASHBOARD QUE LE O lOG DE ENVIO DE EMAILS E A BASE DE CLIENTES CONSOLIDADA (PARQUET) E EXIBE KPIs E GRÁFICOS
+
 # Bibliotecas
 import pandas as pd
 import streamlit as st
@@ -24,16 +26,16 @@ def carregar_dados():
     O cache do Streamlit evita que os arquivos sejam recarregados a cada interação.
     """
     try:
-        tabela_emails = pd.read_csv('data\\log_envio_emails.csv', sep=',')
+        tabela_emails = pd.read_csv('data\\log_envio_emails.csv', sep=',') # <--- substitua pelo caminho do seu arquivo de LOG se alterou no script de envio
     except FileNotFoundError:
         st.error("Arquivo 'log_envio_emails.csv' não encontrado. Verifique o caminho.")
         tabela_emails = pd.DataFrame() # Retorna um DataFrame vazio em caso de erro
 
     try:
         # Lê o arquivo Parquet que é muito mais rápido
-        base_clientes = pd.read_parquet('data\\base_consolidada.parquet')
+        base_clientes = pd.read_parquet('CAMINHO_DO_ARQUIVO_SAIDA.PARQUET')  # <--- substitua pelo caminho do seu arquivo Parquet
     except FileNotFoundError:
-        st.error("Arquivo 'clientes_base_consolidada.parquet' não encontrado. Execute o script de conversão primeiro.")
+        st.error("Arquivo '.parquet' não encontrado. Execute o script de conversão primeiro.")
         base_clientes = None
     
     return tabela_emails, base_clientes
@@ -43,12 +45,10 @@ def carregar_dados():
 tabela, base_clientes = carregar_dados()
 
 
-# --- KPIs / MÉTRICAS PRINCIPAIS ---
+# --- KPIs ---
 st.header('Resumo geral')
-# Alterado para 4 colunas
 col1, col2, col3, col4 = st.columns(4)
 
-# --- Cálculo dos KPIs ---
 
 # KPI 1: Total de e-mails enviados
 total_enviados = len(tabela)
@@ -71,7 +71,6 @@ else:
 
 # KPI 4: Percentual de Clientes Contatados
 if total_clientes_base > 0:
-    # Calcula a porcentagem
     percentual_contatado = (total_emp_enviados / total_clientes_base) * 100
     # Exibe no widget metric, formatando para 2 casas decimais
     col4.metric('% de Clientes Contatados', f'{percentual_contatado:.2f}%')

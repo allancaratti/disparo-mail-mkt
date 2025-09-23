@@ -1,8 +1,12 @@
 import pandas as pd
 import openpyxl
 
+# APP para converter planilhas Excel com colunas variadas para um formato padrão esperado.
+
+print("By: Allan Mauad - linkedin.com/in/allancaratti")
+
 # 📍 Caminho do arquivo Excel
-CAMINHO_PLANILHA = r"G:\Drives compartilhados\SHAREPOINT TANKAR\Comercial\Base de clientes teste 1.5.xlsx"
+CAMINHO_PLANILHA = r"CAMINHO_DA_SUA_PLANILHA_AQUI.xlsx"  # <-- Altere para o caminho da sua planilha
 
 # 📌 Colunas obrigatórias e seus nomes alternativos
 COLUNAS_EQUIVALENTES = {

@@ -5,10 +5,9 @@ data_atual = hoje.strftime("%d/%m/%Y")
 
 cabecalho = f"""
 📌 Projeto: Mail MKT com rastreio via EntryID
-👨‍💻 Autor: Allan Caratti
+👨‍💻 Autor: Allan C Mauad
 🗓️ Data de criação: 25/07/2025
-📦 Versão: 2.0
-🔁 Última atualização: {data_atual}
+📦 Versão: 2.0 - 23/09/2025
 
 📚 Descrição:
 Script de automação para envio de e-mails personalizados em campanhas de marketing técnico/comercial. Realiza leitura de base Excel, preenchimento dinâmico de HTML, disparo via Outlook e registro automático do EntryID de cada e-mail enviado, permitindo rastreabilidade interna e integração futura com sistemas como CRM ou auditorias.
@@ -44,10 +43,11 @@ import time
 import difflib
 
 # 🎛️ Configurações fixas
-DELAY_SEGUNDOS = 3
-CAMINHO_PLANILHA = r"C:\projetos\App Contatos\Data\clientes.xlsx"
+DELAY_SEGUNDOS = 3 # Delay entre envios para evitar bloqueios
+CAMINHO_PLANILHA = r"CAMINHO_DA_SUA_PLANILHA_AQUI.xlsx" # <-- Altere para o caminho da sua planilha DE contatos
 
 # 📋 Carrega as abas da planilha que começam com "TIER"
+# Códdigo originalmente feito para integração com CRM que segmenta leads por TIER e nomeia assim cada aba do Excel.
 xls = pd.ExcelFile(CAMINHO_PLANILHA)
 abas_tier = [str(nome) for nome in xls.sheet_names if str(nome).upper().startswith("TIER")]
 
@@ -69,8 +69,8 @@ while True:
 
 ABA = abas_tier[indice]
 HEADER_INDEX = 3
-CSV_LOG = "dash-mail-mkt\\data\\log_envio_emails.csv"
-REMETENTE_EMAIL = "allan.caratti@tankarit.com"
+CSV_LOG = "dash-mail-mkt\\data\\log_envio_emails.csv" # <-- Altere se desejar outro local para o log
+REMETENTE_EMAIL = "EMAIL@REMETENTE" # <-- Altere para o e-mail do remetente autorizado no Outlook
 
 # Nomes esperados para busca inteligente
 NOMES_DESEJADOS = {
@@ -79,6 +79,7 @@ NOMES_DESEJADOS = {
     'email': 'E-mail'
 }
 
+#-------AJUSTE AS MENSAGENS AQUI-------#
 # 📌 Mensagens disponíveis
 ASSUNTO_LONGO = "Solução definitiva para redes sem fio na {empresa}"
 CORPO_LONGO = """
@@ -108,8 +109,8 @@ CORPO_LONGO = """
   <p>Agradeço desde já pela atenção e estou à disposição para dar o próximo passo rumo à transformação digital da {empresa}.</p>
   <p>Entre em contato comigo para agendar a reunião:</p>
   <ul>
-    <li>Telefone: (11) 9.6325.7601</li>
-    <li>Email: allan.caratti@tankarit.com</li>
+    <li>Telefone: </li>
+    <li>Email: </li>
   </ul>
 </body>
 </html>
@@ -127,14 +128,14 @@ CORPO_CURTO = """
     <p>Atenciosamente,<br>
          Allan Caratti<br>
          Tankar IT Solutions<br>
-         (11) 9.6325.7601<br>
+         TELEFONE<br>
 </body>
 </html>
 """
 
 def escolher_mensagem():
-    print("\n📩 Escolha o tipo de mensagem:")
-    print("   1 - Mensagem Longa (mais detalhada)")
+    print("\n📩 Escolha o tipo de mensagem:") #ESCOLHA QUAL MENSAGEM VOCÊ QUER USAR
+    print("   1 - Mensagem Longa (mais detalhada)") 
     print("   2 - Mensagem Curta (mais direta)")
     
     while True:
@@ -152,6 +153,7 @@ def encontrar_coluna(colunas, nome_alvo):
     return similar[0] if similar else None
 
 def main():
+    # Escolha do modo de operação ("TESTE" SÓ EXIBE NO SEU NAVEGADOR)
     escolha = input("🔁 Deseja rodar em modo TESTE ou modo ENVIO? Digite 't' ou 'e': ").strip().lower()
 
     if escolha == 't':
