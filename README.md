@@ -46,7 +46,7 @@ Lê dados de clientes em planilha **Excel**, personaliza mensagens em **HTML**, 
 
 2. Instale as dependências:
     ```bash
-    pip install pandas pywin32
+    pip install -r requirements.txt
     ```
 3. Configure no código:  
     Caminho da planilha Excel (CAMINHO_PLANILHA).  
